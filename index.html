@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Builder Pro - Créez un CV Professionnel Gratuitement</title>
+    <link rel="icon" type="image/png" href="Images/fav.png" />
+    <!-- Tailwind CSS -->
+    <link href="./output.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* Hero gradient */
+      .hero-gradient {
+        background: linear-gradient(135deg, #023047 0%, #219ebc 100%);
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      /* Gradient text */
+      .gradient-text {
+        background: linear-gradient(135deg, #023047 0%, #219ebc 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Section title underline */
+      .section-title {
+        position: relative;
+        display: inline-block;
+      }
+
+      .section-title::after {
+        content: "";
+        position: absolute;
+        width: 60%;
+        height: 2px;
+        background: #023047;
+        bottom: -8px;
+        left: 20%;
+      }
+
+      /* Mobile menu */
+      #mobileMenu {
+        transform: translateY(-100%);
+        transition: transform 0.3s ease-in-out;
+        display: none;
+      }
+
+      #mobileMenu.show {
+        transform: translateY(0);
+        display: flex;
+      }
+
+      /* Hide scrollbar */
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Main color */
+      .mainColor {
+        color: #023047;
+      }
+
+      .bg-mainColor {
+        background-color: #023047;
+      }
+
+      /* Scroll to top button */
+      #scrollToTop {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      #scrollToTop.show {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+    <script src="script.js" defer></script>
+  </head>
+  <body class="bg-white">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div class="container mx-auto px-4 py-3">
+        <div class="flex justify-between items-center">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center">
+            <div
+              class="w-10 h-10 bg-mainColor rounded-lg flex items-center justify-center mr-3"
+            >
+              <i class="fas fa-file-alt text-white text-xl"></i>
+            </div>
+            <span class="text-xl font-bold text-gray-800">CV Builder Pro</span>
+          </a>
+
+          <!-- Navigation -->
+          <nav
+            class="hidden md:flex items-center space-x-8 *:text-gray-800 *:text-[15px] *:font-medium *:hover:text-mainColor"
+          >
+            <a href="#accueil" class="transition-colors">Accueil</a>
+            <a href="#fonctionnalites" class="transition-colors"
+              >Fonctionnalités</a
+            >
+            <a href="#temoignages" class="transition-colors">Témoignages</a>
+            <a href="#avantages" class="transition-colors">Avantages</a>
+            <a href="#conseils" class="transition-colors">Conseils</a>
+            <a href="#contact" class="transition-colors">Contact</a>
+          </nav>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuButton"
+            class="md:hidden text-gray-800 focus:outline-none z-50"
+          >
+            <i id="menuIcon" class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        class="md:hidden bg-white py-4 px-4 border-t border-gray-200 fixed inset-0 h-screen z-40"
+        id="mobileMenu"
+      >
+        <div
+          class="flex flex-col space-y-6 h-full justify-center items-center m-auto *:text-xl *:text-gray-800 *:font-medium *:hover:text-mainColor"
+        >
+          <a href="#accueil" class="transition-colors">Accueil</a>
+          <a href="#fonctionnalites" class="transition-colors"
+            >Fonctionnalités</a
+          >
+          <a href="#temoignages" class="transition-colors">Témoignages</a>
+          <a href="#avantages" class="transition-colors">Avantages</a>
+          <a href="#conseils" class="transition-colors">Conseils</a>
+          <a href="#contact" class="transition-colors">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-gradient text-white py-16 md:py-24">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 mb-10 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">
+              Créez un CV Professionnel en Quelques Minutes
+            </h1>
+            <p class="text-xl mb-8 opacity-90">
+              Notre outil gratuit vous permet de créer un CV attrayant et
+              personnalisé, sans abonnement ni frais cachés.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
+            >
+              <a
+                href="resume.html"
+                class="btn-create-cv bg-white text-mainColor px-8 py-3 rounded-lg font-semibold text-center hover:bg-gray-100 transition-colors"
+              >
+                <i class="fas fa-plus mr-2"></i>Créer mon CV
+              </a>
+              <a
+                href="#fonctionnalites"
+                class="bg-white/20 text-white px-8 py-3 rounded-lg font-semibold text-center hover:bg-white/30 transition-colors backdrop-blur-sm"
+              >
+                <i class="fas fa-info-circle mr-2"></i>En savoir plus
+              </a>
+            </div>
+          </div>
+          <div class="md:w-1/2 hidden md:flex justify-center">
+            <div class="relative animate-float">
+              <div
+                class="bg-white rounded-xl shadow-2xl p-6 w-80 h-96 transform rotate-3"
+              >
+                <div
+                  class="h-8 bg-mainColor rounded-t-lg -mt-6 -mx-6 mb-4"
+                ></div>
+                <div class="flex items-center mb-6">
+                  <div class="w-16 h-16 bg-gray-300 rounded-full mr-4"></div>
+                  <div>
+                    <div class="h-4 bg-gray-300 rounded w-32 mb-2"></div>
+                    <div class="h-3 bg-gray-200 rounded w-24"></div>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div class="h-3 bg-gray-200 rounded w-full"></div>
+                  <div class="h-3 bg-gray-200 rounded w-5/6"></div>
+                  <div class="h-3 bg-gray-200 rounded w-4/6"></div>
+                </div>
+                <div class="mt-6">
+                  <div class="h-4 bg-gray-300 rounded w-40 mb-3"></div>
+                  <div class="space-y-2">
+                    <div class="h-3 bg-gray-200 rounded w-full"></div>
+                    <div class="h-3 bg-gray-200 rounded w-11/12"></div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="absolute top-0 left-0 w-full h-full bg-mainColor rounded-xl -z-10 transform -rotate-3 opacity-20"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="fonctionnalites" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-center mb-12 section-title text-gray-800"
+        >
+          Fonctionnalités
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-palette text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Personnalisation Avancée
+            </h3>
+            <p class="text-gray-600">
+              Choisissez la couleur pour créer un CV unique qui vous représente.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-green-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-language text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Bilingue Français/Anglais
+            </h3>
+            <p class="text-gray-600">
+              Basculez facilement entre le français et l'anglais pour créer
+              votre CV dans la langue de votre choix.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-purple-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-file-pdf text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Téléchargement PDF
+            </h3>
+            <p class="text-gray-600">
+              Téléchargez votre CV au format PDF, prêt à être imprimé ou envoyé
+              par email aux recruteurs.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-yellow-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-mobile-alt text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Design Responsive
+            </h3>
+            <p class="text-gray-600">
+              Créez et modifiez votre CV sur n'importe quel appareil :
+              ordinateur, tablette ou smartphone.
+            </p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-red-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-eye text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Aperçu en Temps Réel
+            </h3>
+            <p class="text-gray-600">
+              Visualisez les modifications en direct pendant que vous remplissez
+              vos informations.
+            </p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-md border border-gray-100 transition-transform hover:-translate-y-2"
+          >
+            <div
+              class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center mb-4"
+            >
+              <i class="fas fa-save text-mainColor text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3 text-gray-800">
+              Sauvegarde Automatique
+            </h3>
+            <p class="text-gray-600">
+              Votre progression est sauvegardée automatiquement pour que vous
+              puissiez reprendre plus tard.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="temoignages" class="py-20 bg-gray-50 relative overflow-hidden">
+      <!-- Background Elements -->
+      <div
+        class="absolute top-0 left-0 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"
+      ></div>
+      <div
+        class="absolute bottom-0 right-0 w-96 h-96 bg-mainColor rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"
+        style="animation-delay: 2s"
+      ></div>
+
+      <div class="container mx-auto px-4 relative z-10">
+        <!-- Section Header -->
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-6 text-gray-800">
+            Ce que disent <span class="gradient-text">nos utilisateurs</span>
+          </h2>
+          <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Découvrez comment CV Builder Pro a transformé la recherche d'emploi
+            de nos utilisateurs
+          </p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="max-w-6xl mx-auto">
+          <!-- Carousel -->
+          <div class="relative">
+            <!-- Carousel Track -->
+            <div
+              id="testimonialCarousel"
+              class="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide space-x-6 pb-8"
+            >
+              <!-- Testimonial 1 -->
+              <div class="shrink-0 w-80 md:w-96">
+                <div
+                  class="bg-white rounded-2xl shadow-2xl p-8 h-full border border-gray-100 transition-all hover:shadow-3xl"
+                >
+                  <div class="flex items-center mb-6">
+                    <div
+                      class="w-16 h-16 bg-linear-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl mr-4"
+                    >
+                      SD
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg text-gray-800">
+                        Sophie Dubois
+                      </h4>
+                      <p class="text-cyan-600">Designer UX/UI</p>
+                      <div class="flex text-yellow-400 mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-gray-600 italic leading-relaxed">
+                    "J'ai obtenu 3 entretiens la première semaine après avoir
+                    utilisé mon nouveau CV. Les recruteurs ont tous complimenté
+                    le design professionnel. Un outil incroyable !"
+                  </p>
+                  <div
+                    class="mt-4 text-6xl text-cyan-100 absolute top-4 right-6"
+                  >
+                    "
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testimonial 2 -->
+              <div class="shrink-0 w-80 md:w-96">
+                <div
+                  class="bg-white rounded-2xl shadow-2xl p-8 h-full border border-gray-100 transition-all hover:shadow-3xl"
+                >
+                  <div class="flex items-center mb-6">
+                    <div
+                      class="w-16 h-16 bg-linear-to-br from-green-500 to-emerald-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl mr-4"
+                    >
+                      MT
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg text-gray-800">
+                        Marc Tremblay
+                      </h4>
+                      <p class="text-emerald-600">Développeur Full-Stack</p>
+                      <div class="flex text-yellow-400 mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star-half-alt"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-gray-600 italic leading-relaxed">
+                    "La personnalisation bilingue m'a sauvé ! J'ai pu créer
+                    rapidement un CV en français et anglais. J'ai signé mon
+                    contrat dans une entreprise internationale."
+                  </p>
+                  <div
+                    class="mt-4 text-6xl text-emerald-100 absolute top-4 right-6"
+                  >
+                    "
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testimonial 3 -->
+              <div class="shrink-0 w-80 md:w-96">
+                <div
+                  class="bg-white rounded-2xl shadow-2xl p-8 h-full border border-gray-100 transition-all hover:shadow-3xl"
+                >
+                  <div class="flex items-center mb-6">
+                    <div
+                      class="w-16 h-16 bg-linear-to-br from-purple-500 to-pink-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl mr-4"
+                    >
+                      LM
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg text-gray-800">
+                        Laura Martin
+                      </h4>
+                      <p class="text-pink-600">Chef de Projet</p>
+                      <div class="flex text-yellow-400 mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-gray-600 italic leading-relaxed">
+                    "Je n'avais pas mis à jour mon CV depuis 5 ans. En 20
+                    minutes, j'avais un document moderne et percutant. J'ai
+                    décroché un poste avec une augmentation de 25% !"
+                  </p>
+                  <div
+                    class="mt-4 text-6xl text-pink-100 absolute top-4 right-6"
+                  >
+                    "
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testimonial 4 -->
+              <div class="shrink-0 w-80 md:w-96">
+                <div
+                  class="bg-white rounded-2xl shadow-2xl p-8 h-full border border-gray-100 transition-all hover:shadow-3xl"
+                >
+                  <div class="flex items-center mb-6">
+                    <div
+                      class="w-16 h-16 bg-linear-to-br from-red-500 to-cyan-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl mr-4"
+                    >
+                      MS
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg text-gray-800">
+                        Mouhamed Samir
+                      </h4>
+                      <p class="text-cyan-600">Student</p>
+                      <div class="flex text-yellow-400 mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-gray-600 italic leading-relaxed">
+                    "J'ai obtenu un entretien pour faire un stage après avoir
+                    utilisé mon nouveau CV. Les responsables ont tous
+                    complimenté le design professionnel. géniale !"
+                  </p>
+                  <div
+                    class="mt-4 text-6xl text-cyan-100 absolute top-4 right-6"
+                  >
+                    "
+                  </div>
+                </div>
+              </div>
+
+              <!-- Testimonial 5 -->
+              <div class="shrink-0 w-80 md:w-96">
+                <div
+                  class="bg-white rounded-2xl shadow-2xl p-8 h-full border border-gray-100 transition-all hover:shadow-3xl"
+                >
+                  <div class="flex items-center mb-6">
+                    <div
+                      class="w-16 h-16 bg-linear-to-br from-gray-500 to-cyan-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl mr-4"
+                    >
+                      OM
+                    </div>
+                    <div>
+                      <h4 class="font-bold text-lg text-gray-800">
+                        Olfa Masmoudi
+                      </h4>
+                      <p class="text-cyan-600">Web marketer</p>
+                      <div class="flex text-yellow-400 mt-1">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i><i class="fas fa-star"></i
+                        ><i class="fas fa-star"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-gray-600 italic leading-relaxed">
+                    "C'est tellement rapide quand n'a pas besoin de faire un
+                    login ! . j'adore "
+                  </p>
+                  <div
+                    class="mt-4 text-6xl text-cyan-100 absolute top-4 right-6"
+                  >
+                    "
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <button
+              id="prevTestimonial"
+              class="carousel-arrow absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 bg-white shadow-2xl w-12 h-12 rounded-full flex items-center justify-center text-mainColor hover:scale-110 transition-all border border-gray-200"
+            >
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button
+              id="nextTestimonial"
+              class="carousel-arrow absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 bg-white shadow-2xl w-12 h-12 rounded-full flex items-center justify-center text-mainColor hover:scale-110 transition-all border border-gray-200"
+            >
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Carousel Indicators -->
+          <div
+            class="flex justify-center mt-8 space-x-2 *:bg-gray-300 *:rounded-full"
+          >
+            <button
+              class="w-3 h-3 transition-all carousel-indicator active"
+            ></button>
+            <button class="w-3 h-3 transition-all carousel-indicator"></button>
+            <button class="w-3 h-3 transition-all carousel-indicator"></button>
+            <button class="w-3 h-3 transition-all carousel-indicator"></button>
+            <button class="w-3 h-3 transition-all carousel-indicator"></button>
+          </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div
+          class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
+        >
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">
+              10K+
+            </div>
+            <div class="text-gray-600">CVs Créés</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">
+              98%
+            </div>
+            <div class="text-gray-600">Satisfaction</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">
+              4.9/5
+            </div>
+            <div class="text-gray-600">Avis Clients</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold gradient-text mb-2">
+              24h
+            </div>
+            <div class="text-gray-600">Support Réponse</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section id="avantages" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-center mb-12 section-title text-gray-800"
+        >
+          Pourquoi Choisir Notre CV Builder?
+        </h2>
+
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 mb-10 md:mb-0">
+            <img
+              src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Person using laptop"
+              class="rounded-xl shadow-lg w-full"
+            />
+          </div>
+
+          <div class="md:w-1/2 md:pl-12">
+            <div class="space-y-8">
+              <!-- Advantage 1 -->
+              <div class="flex">
+                <div class="shrink-0">
+                  <div
+                    class="w-12 h-12 bg-mainColor rounded-full flex items-center justify-center"
+                  >
+                    <i class="fas fa-euro-sign text-white"></i>
+                  </div>
+                </div>
+                <div class="ml-4">
+                  <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                    100% Gratuit
+                  </h3>
+                  <p class="text-gray-600">
+                    Aucun abonnement requis. Créez, personnalisez et téléchargez
+                    votre CV sans frais.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Advantage 2 -->
+              <div class="flex">
+                <div class="shrink-0">
+                  <div
+                    class="w-12 h-12 bg-mainColor rounded-full flex items-center justify-center"
+                  >
+                    <i class="fas fa-clock text-white"></i>
+                  </div>
+                </div>
+                <div class="ml-4">
+                  <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                    Gain de Temps
+                  </h3>
+                  <p class="text-gray-600">
+                    Créez un CV professionnel en quelques minutes au lieu de
+                    passer des heures à le formater.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Advantage 3 -->
+              <div class="flex">
+                <div class="shrink-0">
+                  <div
+                    class="w-12 h-12 bg-mainColor rounded-full flex items-center justify-center"
+                  >
+                    <i class="fas fa-user-check text-white"></i>
+                  </div>
+                </div>
+                <div class="ml-4">
+                  <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                    Conçu par des Experts
+                  </h3>
+                  <p class="text-gray-600">
+                    Nos modèles sont conçus pour maximiser l'impact auprès des
+                    recruteurs.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Advantage 4 -->
+              <div class="flex">
+                <div class="shrink-0">
+                  <div
+                    class="w-12 h-12 bg-mainColor rounded-full flex items-center justify-center"
+                  >
+                    <i class="fas fa-lock text-white"></i>
+                  </div>
+                </div>
+                <div class="ml-4">
+                  <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                    Respect de la Vie Privée
+                  </h3>
+                  <p class="text-gray-600">
+                    Vos données restent confidentielles. Nous ne vendons ni ne
+                    partageons vos informations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conseils Section -->
+    <section id="conseils" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-center mb-12 section-title text-gray-800"
+        >
+          Conseils pour un CV Perfectionné
+        </h2>
+
+        <div class="max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Left Column -->
+            <div class="space-y-6">
+              <!-- Tip 1 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-sort-amount-down text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Ordre Chronologique Inverse
+                    </h3>
+                    <p class="text-gray-600">
+                      Présentez vos expériences professionnelles et formations
+                      du plus récent au plus ancien. Les recruteurs veulent
+                      d'abord voir ce que vous faites actuellement.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tip 2 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-bullseye text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Personnalisez pour Chaque Poste
+                    </h3>
+                    <p class="text-gray-600">
+                      Adaptez votre CV à chaque offre d'emploi. Mettez en avant
+                      les compétences et expériences les plus pertinentes pour
+                      le poste visé.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tip 3 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-chart-line text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Mettez en Valeur Vos Réalisations
+                    </h3>
+                    <p class="text-gray-600">
+                      Utilisez des verbes d'action et des chiffres pour décrire
+                      vos accomplissements. Par exemple : "Augmenté les ventes
+                      de 25% en 6 mois".
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+              <!-- Tip 4 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-search text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Mots-clés et ATS
+                    </h3>
+                    <p class="text-gray-600">
+                      Intégrez les mots-clés de l'offre d'emploi. Les systèmes
+                      de suivi des candidats (ATS) scannent votre CV à la
+                      recherche de ces termes.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tip 5 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-file-alt text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Longueur Idéale
+                    </h3>
+                    <p class="text-gray-600">
+                      Un CV de 1 à 2 pages maximum. Les recruteurs passent en
+                      moyenne 7 secondes sur un CV, alors soyez concis et
+                      pertinent.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tip 6 -->
+              <div
+                class="bg-white p-6 rounded-xl shadow-md border border-gray-100"
+              >
+                <div class="flex items-start">
+                  <div class="shrink-0">
+                    <div
+                      class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center"
+                    >
+                      <i class="fas fa-eye text-mainColor"></i>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h3 class="text-lg font-semibold mb-2 text-gray-800">
+                      Relecture Essentielle
+                    </h3>
+                    <p class="text-gray-600">
+                      Faites relire votre CV par au moins deux personnes. Une
+                      seule faute d'orthographe peut éliminer votre candidature.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-mainColor text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Prêt à Créer Votre CV?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Rejoignez des milliers d'utilisateurs qui ont déjà créé leur CV
+          professionnel avec notre outil gratuit.
+        </p>
+        <a
+          href="resume.html"
+          class="bg-white text-mainColor px-8 py-3 rounded-lg font-semibold inline-block hover:bg-gray-100 transition-colors"
+        >
+          <i class="fas fa-rocket mr-2"></i>Commencer Maintenant
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2
+          class="text-3xl font-bold text-center mb-12 section-title text-gray-800"
+        >
+          Contactez-Nous
+        </h2>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-gray-50 rounded-xl p-8 shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                  Informations de Contact
+                </h3>
+                <div class="space-y-4">
+                  <div class="flex items-center">
+                    <i class="fas fa-envelope text-mainColor mr-3"></i>
+                    <span class="text-gray-600">marwen.kr7@gmail.com</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fas fa-phone text-mainColor mr-3"></i>
+                    <span class="text-gray-600">+216 50 73 61 54</span>
+                  </div>
+                  <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt text-mainColor mr-3"></i>
+                    <span class="text-gray-600">Tunis, Tunisia</span>
+                  </div>
+                </div>
+
+                <div class="mt-8">
+                  <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                    Suivez-Nous
+                  </h3>
+                  <div
+                    class="flex space-x-4 *:bg-mainColor *:rounded-full *:text-white *:hover:bg-cyan-600"
+                  >
+                    <a
+                      href="#"
+                      class="w-10 h-10 flex items-center justify-center transition-colors"
+                    >
+                      <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 flex items-center justify-center transition-colors"
+                    >
+                      <i class="fab fa-twitter"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 flex items-center justify-center transition-colors"
+                    >
+                      <i class="fab fa-instagram"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="w-10 h-10 flex items-center justify-center transition-colors"
+                    >
+                      <i class="fab fa-linkedin-in"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="text-xl font-semibold mb-4 text-gray-800">
+                  Envoyez-nous un Message
+                </h3>
+                <form class="space-y-4">
+                  <div>
+                    <label class="block text-gray-700 mb-2" for="name"
+                      >Nom Complet</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mainColor"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 mb-2" for="email"
+                      >Email</label
+                    >
+                    <input
+                      type="email"
+                      id="email"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mainColor"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 mb-2" for="message"
+                      >Message</label
+                    >
+                    <textarea
+                      id="message"
+                      rows="4"
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mainColor"
+                    ></textarea>
+                  </div>
+                  <button
+                    type="submit"
+                    class="bg-mainColor text-white px-6 py-3 rounded-lg font-semibold w-full hover:bg-cyan-600 transition-colors"
+                  >
+                    <i class="fas fa-paper-plane mr-2"></i>Envoyer le Message
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <div class="flex items-center">
+              <div
+                class="w-8 h-8 bg-mainColor rounded-lg flex items-center justify-center mr-2"
+              >
+                <i class="fas fa-file-alt text-white"></i>
+              </div>
+              <span class="text-xl font-bold">CV Builder Pro</span>
+            </div>
+            <p class="text-gray-400 mt-2">
+              Créez un CV professionnel en quelques minutes
+            </p>
+          </div>
+
+          <div class="flex space-x-6 *:text-gray-400 *:hover:text-white">
+            <a href="#" class="transition-colors">Mentions Légales</a>
+            <a href="#" class="transition-colors"
+              >Politique de Confidentialité</a
+            >
+            <a href="#" class="transition-colors">Conditions d'Utilisation</a>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400"
+        >
+          <p>&copy; 2025 CV Builder Pro. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Scroll to Top Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+      <button
+        id="scrollToTop"
+        class="w-14 h-14 bg-mainColor text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all group"
+      >
+        <i class="fas fa-arrow-up text-lg"></i>
+      </button>
+    </div>
+  </body>
+</html>

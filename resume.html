@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Builder Pro</title>
+    <link rel="icon" type="image/png" href="Images/fav.png" />
+    <!-- Tailwind CSS -->
+    <link href="./output.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- html2pdf library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="bg-white">
+    <!-- Desktop Top Bar -->
+    <header
+      class="bg-white border-b border-gray-200 py-4 shadow-sm no-print hidden md:block"
+    >
+      <div class="container flex justify-between items-center">
+        <a href="index.html" class="flex items-center">
+          <div
+            class="w-10 h-10 bg-mainColor rounded-lg flex items-center justify-center mr-3"
+          >
+            <i class="fas fa-file-alt text-white text-xl"></i>
+          </div>
+          <span class="text-xl font-bold text-gray-800">CV Builder Pro</span>
+        </a>
+        <div class="flex items-center space-x-4">
+          <!-- Reset Button -->
+          <button
+            id="resetButton"
+            class="btn-danger text-white px-4 py-2 rounded-md flex items-center"
+          >
+            <i class="fas fa-redo mr-2"></i>
+            <span id="resetText">Réinitialiser</span>
+          </button>
+
+          <!-- Download Button -->
+          <button
+            id="downloadButton"
+            class="btn-main text-white px-4 py-2 rounded-md flex items-center"
+          >
+            <i class="fas fa-download mr-2"></i>
+            <span id="downloadText">Télécharger</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="darkModeToggle"
+            class="p-2 rounded-full hover:bg-gray-200 transition-colors text-gray-700 btn-hover"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+
+          <!-- Language Toggle -->
+          <button
+            id="languageToggle"
+            class="p-2 rounded-full hover:bg-gray-200 transition-colors text-gray-700 flex items-center btn-hover"
+          >
+            <span class="mr-1">FR</span>
+            <i class="fas fa-globe"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Bar -->
+    <div
+      class="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3 shadow-lg z-10 no-print md:hidden"
+    >
+      <div class="container">
+        <div class="flex justify-between items-center">
+          <!-- Reset Button -->
+          <button
+            id="resetButtonMobile"
+            class="flex flex-col items-center justify-center text-gray-700 hover:text-red-600 transition-colors"
+          >
+            <i class="fas fa-trash-alt text-lg mb-1"></i>
+            <span class="text-xs font-medium" id="resetTextMobile">Reset</span>
+          </button>
+
+          <!-- Download Button -->
+          <button
+            id="downloadButtonMobile"
+            class="flex flex-col items-center justify-center text-gray-700 hover:text-mainColor transition-colors"
+          >
+            <i class="fas fa-file-pdf text-lg mb-1"></i>
+            <span class="text-xs font-medium" id="downloadTextMobile">PDF</span>
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="darkModeToggleMobile"
+            class="flex flex-col items-center justify-center text-gray-700 hover:text-yellow-600 transition-colors"
+          >
+            <i class="fas fa-moon text-lg mb-1"></i>
+            <span class="text-xs font-medium">Theme</span>
+          </button>
+
+          <!-- Language Toggle -->
+          <button
+            id="languageToggleMobile"
+            class="flex flex-col items-center justify-center text-gray-700 hover:text-blue-600 transition-colors"
+          >
+            <i class="fas fa-language text-lg mb-1"></i>
+            <span class="text-xs font-medium" id="languageTextMobile">FR</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container py-8 md:py-8 pb-20 md:pb-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Input Section -->
+        <section
+          class="bg-white rounded-lg shadow-md p-6 no-print lg:overflow-y-auto lg:max-h-[calc(100vh-120px)] lg:custom-scrollbar"
+        >
+          <h2
+            class="text-xl font-bold mb-6 section-title border-b pb-2"
+            id="inputTitle"
+          >
+            Remplissez vos informations
+          </h2>
+
+          <!-- Photo Upload -->
+          <div class="mb-6">
+            <h3
+              class="text-lg font-semibold mb-4 section-title"
+              id="photoTitle"
+            >
+              Photo de Profil
+            </h3>
+            <div class="flex justify-center">
+              <div class="photo-upload-container">
+                <div id="photoPreview" class="photo-placeholder">
+                  <i class="fas fa-user text-4xl text-gray-400"></i>
+                </div>
+                <label for="photoUpload" class="photo-upload-btn">
+                  <i class="fas fa-camera"></i>
+                </label>
+                <input
+                  type="file"
+                  id="photoUpload"
+                  class="photo-upload-input"
+                  accept="image/*"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Info -->
+          <div class="mb-6">
+            <h3
+              class="text-lg font-semibold mb-4 section-title"
+              id="personalInfoTitle"
+            >
+              Informations Personnelles
+            </h3>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Nom Complet</label
+                >
+                <input
+                  type="text"
+                  id="fullName"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Titre Professionnel</label
+                >
+                <input
+                  type="text"
+                  id="jobTitle"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    id="email"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Téléphone</label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Adresse</label
+                >
+                <input
+                  type="text"
+                  id="address"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile -->
+          <div class="mb-6">
+            <h3
+              class="text-lg font-semibold mb-4 section-title"
+              id="profileTitle"
+            >
+              Profil
+            </h3>
+            <textarea
+              id="profile"
+              rows="4"
+              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+              placeholder="Décrivez votre profil professionnel..."
+            ></textarea>
+          </div>
+
+          <!-- Experience -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3
+                class="text-lg font-semibold section-title"
+                id="experienceTitle"
+              >
+                Expériences Professionnelles
+              </h3>
+            </div>
+            <div id="experienceContainer">
+              <div
+                class="experience-item mb-4 p-4 border border-gray-200 rounded-md"
+              >
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Entreprise</label
+                    >
+                    <input
+                      type="text"
+                      class="experience-company w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Poste</label
+                    >
+                    <input
+                      type="text"
+                      class="experience-position w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Date de début</label
+                    >
+                    <input
+                      type="text"
+                      class="experience-start w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                      placeholder="MM/AAAA"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Date de fin</label
+                    >
+                    <input
+                      type="text"
+                      class="experience-end w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                      placeholder="MM/AAAA ou Présent"
+                    />
+                  </div>
+                </div>
+                <div class="description-with-bullet">
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Description</label
+                  >
+                  <textarea
+                    class="experience-description w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    rows="3"
+                    placeholder="Décrivez vos responsabilités et réalisations..."
+                  ></textarea>
+                </div>
+                <button
+                  class="remove-experience mt-2 btn-danger text-white px-3 py-1 rounded-md text-sm"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </div>
+            <button
+              id="addExperience"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addExperienceText">Ajouter une expérience</span>
+            </button>
+          </div>
+
+          <!-- Education -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3
+                class="text-lg font-semibold section-title"
+                id="educationTitle"
+              >
+                Formation
+              </h3>
+            </div>
+            <div id="educationContainer">
+              <div
+                class="education-item mb-4 p-4 border border-gray-200 rounded-md"
+              >
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Diplôme</label
+                    >
+                    <input
+                      type="text"
+                      class="education-degree w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Établissement</label
+                    >
+                    <input
+                      type="text"
+                      class="education-school w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Date de début</label
+                    >
+                    <input
+                      type="text"
+                      class="education-start w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                      placeholder="MM/AAAA"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Date de fin</label
+                    >
+                    <input
+                      type="text"
+                      class="education-end w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                      placeholder="MM/AAAA"
+                    />
+                  </div>
+                </div>
+                <div class="education-description description-with-bullet">
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Description</label
+                  >
+                  <textarea
+                    class="education-description-text w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    rows="3"
+                    placeholder="Décrivez votre formation, projets, ou réalisations..."
+                  ></textarea>
+                </div>
+                <button
+                  class="remove-education mt-2 btn-danger text-white px-3 py-1 rounded-md text-sm"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </div>
+            <button
+              id="addEducation"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addEducationText">Ajouter une formation</span>
+            </button>
+          </div>
+
+          <!-- Skills -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="text-lg font-semibold section-title" id="skillsTitle">
+                Compétences
+              </h3>
+            </div>
+            <div id="skillsContainer">
+              <div class="skill-item mb-2 flex items-center">
+                <input
+                  type="text"
+                  class="skill-input w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                  placeholder="Compétence"
+                />
+                <button
+                  class="remove-skill ml-2 btn-danger text-white px-2 py-1 rounded-md text-sm"
+                >
+                  X
+                </button>
+              </div>
+            </div>
+            <button
+              id="addSkill"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center mt-2"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addSkillText">Ajouter une compétence</span>
+            </button>
+          </div>
+
+          <!-- Languages -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3
+                class="text-lg font-semibold section-title"
+                id="languagesTitle"
+              >
+                Langues
+              </h3>
+            </div>
+            <div id="languagesContainer">
+              <div class="language-item mb-2 flex items-center">
+                <input
+                  type="text"
+                  class="language-input w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                  placeholder="Langue"
+                />
+                <button
+                  class="remove-language ml-2 btn-danger text-white px-2 py-1 rounded-md text-sm"
+                >
+                  X
+                </button>
+              </div>
+            </div>
+            <button
+              id="addLanguage"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center mt-2"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addLanguageText">Ajouter une langue</span>
+            </button>
+          </div>
+
+          <!-- Interests -->
+          <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+              <h3
+                class="text-lg font-semibold section-title"
+                id="interestsTitle"
+              >
+                Centres d'intérêt
+              </h3>
+            </div>
+            <div id="interestsContainer">
+              <div class="interest-item mb-2 flex items-center">
+                <input
+                  type="text"
+                  class="interest-input w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                  placeholder="Centre d'intérêt"
+                />
+                <button
+                  class="remove-interest ml-2 btn-danger text-white px-2 py-1 rounded-md text-sm"
+                >
+                  X
+                </button>
+              </div>
+            </div>
+            <button
+              id="addInterest"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center mt-2"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addInterestText">Ajouter un centre d'intérêt</span>
+            </button>
+          </div>
+
+          <!-- Certifications -->
+          <div class="mb-6" id="certificationsSection">
+            <div class="flex justify-between items-center mb-4">
+              <h3
+                class="text-lg font-semibold section-title"
+                id="certificationsTitle"
+              >
+                Certifications
+              </h3>
+              <button id="deleteCertificationsSection" class="delete-section">
+                Supprimer section
+              </button>
+            </div>
+            <div id="certificationsContainer">
+              <div
+                class="certification-item mb-4 p-4 border border-gray-200 rounded-md"
+              >
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Nom de la certification</label
+                    >
+                    <input
+                      type="text"
+                      class="certification-name w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Organisme</label
+                    >
+                    <input
+                      type="text"
+                      class="certification-organization w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-2">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Date d'obtention</label
+                    >
+                    <input
+                      type="text"
+                      class="certification-date w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-mainColor focus:border-mainColor"
+                      placeholder="MM/AAAA"
+                    />
+                  </div>
+                </div>
+                <button
+                  class="remove-certification mt-2 btn-danger text-white px-3 py-1 rounded-md text-sm"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </div>
+            <button
+              id="addCertification"
+              class="btn-main text-white px-4 py-2 rounded-md flex items-center"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              <span id="addCertificationText">Ajouter une certification</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- CV Preview -->
+        <section
+          class="bg-white rounded-lg shadow-md p-6 overflow-auto custom-scrollbar"
+        >
+          <!-- Titre avec color picker -->
+          <div class="flex justify-between items-center mb-6">
+            <h2
+              class="text-xl font-bold section-title border-b pb-2"
+              id="previewTitle"
+            >
+              Aperçu du CV
+            </h2>
+            <div class="color-picker-wrapper relative group">
+              <input
+                type="color"
+                id="colorPickerPreview"
+                class="color-picker"
+                value="#023047"
+              />
+              <span
+                class="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap"
+              >
+                Changer la couleur
+              </span>
+            </div>
+          </div>
+
+          <div
+            class="cv-container bg-white shadow-lg rounded-lg overflow-hidden a4-page"
+            id="cvForDownload"
+          >
+            <div class="cv-grid">
+              <!-- Left Colored Side -->
+              <div id="cvLeftSide" class="bg-mainColor text-white cv-sidebar">
+                <!-- Profile Image -->
+                <div class="flex justify-center mb-4">
+                  <div id="cvPhotoPreview" class="cv-photo-placeholder">
+                    <i class="fas fa-user text-4xl text-white/70"></i>
+                  </div>
+                </div>
+
+                <!-- Personal Info -->
+                <div class="cv-section">
+                  <h3 class="cv-sidebar-title" id="cvPersonalInfoTitle">
+                    Informations Personnelles
+                  </h3>
+                  <div class="cv-sidebar-content">
+                    <div class="cv-info-item">
+                      <i class="fas fa-envelope cv-icon"></i>
+                      <span id="cvEmail" class="cv-info-text"
+                        >email@example.com</span
+                      >
+                    </div>
+                    <div class="cv-info-item">
+                      <i class="fas fa-phone cv-icon"></i>
+                      <span id="cvPhone" class="cv-info-text"
+                        >+33 1 23 45 67 89</span
+                      >
+                    </div>
+                    <div class="cv-info-item">
+                      <i class="fas fa-map-marker-alt cv-icon"></i>
+                      <span id="cvAddress" class="cv-info-text"
+                        >Paris, France</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="cv-section">
+                  <h3 class="cv-sidebar-title" id="cvSkillsTitle">
+                    Compétences
+                  </h3>
+                  <ul id="cvSkills" class="cv-sidebar-list">
+                    <li class="cv-list-item">
+                      <i class="fas fa-circle cv-bullet"></i>
+                      <span>Compétence 1</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Languages -->
+                <div class="cv-section">
+                  <h3 class="cv-sidebar-title" id="cvLanguagesTitle">
+                    Langues
+                  </h3>
+                  <ul id="cvLanguages" class="cv-sidebar-list">
+                    <li class="cv-list-item">
+                      <i class="fas fa-circle cv-bullet"></i>
+                      <span>Français</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Interests -->
+                <div class="cv-section">
+                  <h3 class="cv-sidebar-title" id="cvInterestsTitle">
+                    Centres d'intérêt
+                  </h3>
+                  <ul id="cvInterests" class="cv-sidebar-list">
+                    <li class="cv-list-item">
+                      <i class="fas fa-circle cv-bullet"></i>
+                      <span>Intérêt 1</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Right Content Side -->
+              <div class="cv-main-content">
+                <!-- Name and Title -->
+                <div class="cv-header">
+                  <h1 id="cvFullName" class="cv-name">Votre Nom</h1>
+                  <h2 id="cvJobTitle" class="cv-title">Titre Professionnel</h2>
+                </div>
+
+                <!-- Profile -->
+                <div class="cv-content-section">
+                  <h3 class="cv-content-title" id="cvProfileTitle">Profil</h3>
+                  <p id="cvProfile" class="cv-profile-text">
+                    Description de votre profil professionnel...
+                  </p>
+                </div>
+
+                <!-- Experience -->
+                <div class="cv-content-section">
+                  <h3 class="cv-content-title" id="cvExperienceTitle">
+                    Expériences Professionnelles
+                  </h3>
+                  <div id="cvExperience" class="cv-experience-list">
+                    <div class="cv-experience-item">
+                      <div class="cv-item-header">
+                        <h4 class="cv-item-title">Entreprise</h4>
+                        <span class="cv-item-date"
+                          >Date de début - Date de fin</span
+                        >
+                      </div>
+                      <p class="cv-item-subtitle">Poste</p>
+                      <ul class="cv-item-description">
+                        <li>
+                          Description des responsabilités et réalisations...
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Education -->
+                <div class="cv-content-section">
+                  <h3 class="cv-content-title" id="cvEducationTitle">
+                    Formation
+                  </h3>
+                  <div id="cvEducation" class="cv-education-list">
+                    <div class="cv-education-item">
+                      <div class="cv-item-header">
+                        <h4 class="cv-item-title">Diplôme</h4>
+                        <span class="cv-item-date"
+                          >Date de début - Date de fin</span
+                        >
+                      </div>
+                      <p class="cv-item-subtitle">Établissement</p>
+                      <ul class="cv-item-description">
+                        <li>
+                          Description de la formation, projets ou
+                          réalisations...
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Certifications -->
+                <div id="cvCertificationsSection" class="cv-content-section">
+                  <h3 class="cv-content-title" id="cvCertificationsTitle">
+                    Certifications
+                  </h3>
+                  <div id="cvCertifications" class="cv-certifications-list">
+                    <div class="cv-certification-item">
+                      <div class="cv-item-header">
+                        <h4 class="cv-item-title">Nom de la certification</h4>
+                        <span class="cv-item-date">Date d'obtention</span>
+                      </div>
+                      <p class="cv-item-subtitle">Organisme</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
